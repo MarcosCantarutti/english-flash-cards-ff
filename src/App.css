@@ -1,0 +1,221 @@
+.page {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(14px, 3vw, 28px);
+  box-sizing: border-box;
+}
+
+.top {
+  width: min(720px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.title h1 {
+  margin: 0;
+  font-size: clamp(1.45rem, 1.05rem + 1.6vw, 2.2rem);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  display: grid;
+  gap: 2px;
+}
+
+.title .brand {
+  display: block;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+  background: linear-gradient(180deg, #ffe384 0%, #f3cd55 55%, #d7b35a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.25),
+    0 6px 20px rgba(215, 179, 90, 0.22);
+}
+
+.title .subtitle {
+  display: block;
+  font-size: clamp(0.86rem, 0.8rem + 0.28vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(240, 230, 255, 0.9);
+}
+
+.stats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.pill {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.card {
+  width: min(720px, 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: clamp(14px, 2.5vw, 20px);
+  box-shadow: var(--shadow);
+  background: var(--surface);
+  box-sizing: border-box;
+  backdrop-filter: blur(2px);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.iconButton {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  border-radius: 12px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 160ms ease;
+  color: var(--text-h);
+}
+.iconButton:hover {
+  box-shadow: var(--shadow);
+}
+.iconButton:active {
+  transform: translateY(1px);
+}
+.iconButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.content {
+  min-height: 170px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 10px 6px 14px;
+  text-align: center;
+}
+
+.word {
+  font-size: clamp(30px, 6vw, 54px);
+  font-weight: 650;
+  letter-spacing: -0.8px;
+  color: var(--text-h);
+}
+
+.details {
+  display: grid;
+  gap: 10px;
+  max-width: 60ch;
+}
+
+.definition {
+  font-size: clamp(1rem, 0.92rem + 0.5vw, 1.125rem);
+  color: var(--text);
+}
+
+.example {
+  font-size: clamp(0.95rem, 0.9rem + 0.4vw, 1rem);
+  opacity: 0.9;
+  max-width: 60ch;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
+  justify-content: center;
+}
+
+button.primary,
+button.secondary,
+button.danger {
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: clamp(0.92rem, 0.86rem + 0.2vw, 0.98rem);
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-h);
+  transition: box-shadow 160ms ease, transform 120ms ease, border-color 160ms ease;
+}
+
+button.primary {
+  border-color: color-mix(in oklab, var(--accent) 65%, var(--border));
+  background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 92%, black), var(--accent));
+  color: #151515;
+  font-weight: 650;
+}
+
+button.danger {
+  border-color: color-mix(in oklab, var(--danger) 55%, var(--border));
+}
+
+button.danger.active {
+  background: color-mix(in oklab, var(--danger) 18%, var(--surface-2));
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+button:hover:not(:disabled) {
+  box-shadow: var(--shadow);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.empty {
+  display: grid;
+  place-items: center;
+  padding: 28px 10px;
+  gap: 8px;
+}
+
+@media (max-width: 520px) {
+  .top {
+    flex-direction: column;
+    align-items: center;
+  }
+  .card {
+    border-radius: 14px;
+  }
+  .actions {
+    grid-template-columns: 1fr;
+  }
+}

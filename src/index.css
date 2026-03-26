@@ -1,0 +1,56 @@
+:root {
+  --text: rgba(226, 232, 240, 0.86);
+  --text-h: rgba(248, 250, 252, 0.98);
+  --bg: #0b0b12;
+  --surface: rgba(22, 22, 30, 0.78);
+  --surface-2: rgba(28, 28, 40, 0.9);
+  --border: rgba(255, 255, 255, 0.08);
+  --code-bg: rgba(255, 255, 255, 0.08);
+  --accent: #d7b35a;
+  --danger: #ff6b6b;
+  --shadow:
+    rgba(0, 0, 0, 0.55) 0 18px 40px -20px,
+    rgba(0, 0, 0, 0.45) 0 10px 16px -18px;
+
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  font: 16px/1.45 var(--sans);
+  color-scheme: dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    linear-gradient(180deg, rgba(22, 4, 54, 0.74), rgba(8, 6, 26, 0.88)),
+    radial-gradient(1000px 500px at 50% 0%, rgba(215, 179, 90, 0.2), transparent 65%),
+    url('/ff-background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+#root {
+  min-height: 100%;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.95em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--code-bg);
+  color: var(--text-h);
+}
